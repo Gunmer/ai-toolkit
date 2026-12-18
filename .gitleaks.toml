@@ -1,0 +1,15 @@
+# Configuración de gitleaks: reglas por defecto más las propias del repo.
+title = "ai-toolkit"
+
+[extend]
+useDefault = true
+
+# Regla de ejemplo para el paquete `work`: impide publicar URLs internas o
+# nombres de cliente. Descoméntala y sustituye los patrones por los reales.
+#
+# [[rules]]
+# id = "work-internal-references"
+# description = "URL interna o nombre de cliente en el paquete work"
+# path = '''^packages/work/'''
+# regex = '''(?i)(https?://[a-z0-9.-]+\.(internal|corp|intranet)\.example\.com\S*|\b(cliente-acme|cliente-globex)\b)'''
+# keywords = ["internal", "corp", "intranet", "cliente-acme", "cliente-globex"]

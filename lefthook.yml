@@ -1,0 +1,22 @@
+# Git hooks. Se instalan con `just setup` (lefthook install).
+pre-commit:
+  parallel: true
+  commands:
+    gitleaks:
+      run: gitleaks git --pre-commit --staged --no-banner --redact --config .gitleaks.toml
+    yamllint:
+      glob: "*.{yml,yaml}"
+      run: yamllint --strict {staged_files}
+    markdownlint:
+      glob: "*.md"
+      exclude:
+        - "**/CHANGELOG.md"
+      run: markdownlint-cli2 {staged_files}
+    validate-skills:
+      glob: "packages/*/.apm/**"
+      run: uv run --script --locked tools/validate-skills.py {staged_files}
+
+commit-msg:
+  commands:
+    commitlint:
+      run: commitlint --edit {1}

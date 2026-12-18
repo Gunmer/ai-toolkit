@@ -1,0 +1,12 @@
+// Configuración permisiva: skills, prompts y comandos son texto para agentes.
+{
+  "default": true,
+  // Sin límite de longitud de línea
+  "MD013": false,
+  // Skills y prompts empiezan con frontmatter, no con un título
+  "MD041": false,
+  // HTML inline permitido en prompts
+  "MD033": false,
+  // Encabezados repetidos solo entre hermanos (CHANGELOG, README)
+  "MD024": { "siblings_only": true }
+}

@@ -1,0 +1,18 @@
+extends: default
+
+ignore: |
+  apm_modules/
+  .apm-local/
+  build/
+  tests/fixtures/
+
+rules:
+  document-start: disable
+  line-length:
+    max: 120
+  truthy:
+    # `on:` es la clave estándar de los workflows de GitHub Actions
+    allowed-values: ["true", "false", "on"]
+    check-keys: false
+  comments:
+    min-spaces-from-content: 1

@@ -1,0 +1,11 @@
+# APM: caché de dependencias y artefactos generados al instalar o empaquetar
+apm_modules/
+.apm-local/
+build/
+
+# Python
+__pycache__/
+.venv/
+
+# macOS
+.DS_Store

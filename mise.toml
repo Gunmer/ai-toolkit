@@ -1,0 +1,13 @@
+# Versiones fijadas de todas las herramientas del repo. `just setup` las instala.
+[tools]
+python = "3.13.18"                      # runtime de los scripts de tools/
+uv = "0.13.17"                          # ejecuta tools/validate-skills.py con dependencias bloqueadas
+node = "24.24.0"                        # commitlint, markdownlint y openspec
+apm = "0.42.0"                          # github:microsoft/apm
+just = "1.59.0"
+lefthook = "2.3.3"
+gitleaks = "8.30.1"
+"pipx:yamllint" = "1.38.0"
+"npm:@commitlint/cli" = "21.3.0"
+"npm:markdownlint-cli2" = "0.24.2"
+"npm:@fission-ai/openspec" = "2.4.1"
