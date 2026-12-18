@@ -33,7 +33,9 @@ Cada paquete tiene las cinco primitivas de archivo que documenta APM 0.42 (*Writ
 
 `apm install` avisa de que se salta el `.gitkeep` de `agents/` (*Skipped non-agent asset in agents source tree*). Es inofensivo y desaparece en cuanto la carpeta tenga un agente; los `.gitkeep` se pueden borrar al añadir el primer artefacto.
 
-Mientras los paquetes estén vacíos, las snapshots solo contienen `apm.yml`, `apm.lock.yaml` y `.gitignore`, y la comprobación transitiva busca `lite` en el `apm.lock.yaml` del proyecto de prueba (con la sustitución local de `replace:`) en lugar de buscar sus skills desplegadas.
+La comprobación transitiva busca `lite` en el `apm.lock.yaml` del proyecto de prueba (con la sustitución local de `replace:`). Además, las snapshots de `personal` y `work` incluyen las skills desplegadas de `lite`, así que añadir una skill a `lite` cambia las snapshots de los tres paquetes.
+
+El `.gitkeep` de `packages/lite/.apm/skills/` se conserva aunque haya skills: `just test-validators` lo usa para comprobar que el validador no lo trata como skill.
 
 ### Dónde despliega cada target
 
