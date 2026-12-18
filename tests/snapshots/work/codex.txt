@@ -1,3 +1,7 @@
+.agents/skills/aitk-commit/SKILL.md
+.apm-local/.gitignore
+.apm-local/installation
+.gitattributes
 .gitignore
 apm.lock.yaml
 apm.yml
