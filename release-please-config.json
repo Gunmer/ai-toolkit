@@ -1,0 +1,23 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/v17.13.0/schemas/config.json",
+  "release-type": "simple",
+  "include-component-in-tag": true,
+  "include-v-in-tag": true,
+  "tag-separator": "-",
+  "separate-pull-requests": true,
+  "initial-version": "0.1.0",
+  "packages": {
+    "packages/lite": {
+      "component": "lite",
+      "extra-files": [{ "type": "generic", "path": "apm.yml" }]
+    },
+    "packages/personal": {
+      "component": "personal",
+      "extra-files": [{ "type": "generic", "path": "apm.yml" }]
+    },
+    "packages/work": {
+      "component": "work",
+      "extra-files": [{ "type": "generic", "path": "apm.yml" }]
+    }
+  }
+}

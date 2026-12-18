@@ -1,0 +1,60 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  release-please:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write        # tags, releases y commits de la release PR
+      pull-requests: write   # abrir y actualizar la release PR
+    outputs:
+      paths_released: ${{ steps.release.outputs.paths_released }}
+    steps:
+      - id: release
+        uses: googleapis/release-please-action@v5.0.3
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
+  bundle:
+    needs: release-please
+    if: needs.release-please.outputs.paths_released != '[]'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write        # subir el bundle a la release
+    strategy:
+      matrix:
+        path: ${{ fromJSON(needs.release-please.outputs.paths_released) }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@v5.6.2
+        with:
+          version: 2026.12.10
+      - name: apm pack
+        env:
+          # APM lo usa para resolver dependencias remotas como Gunmer/ai-toolkit/packages/lite.
+          GITHUB_TOKEN: ${{ github.token }}
+          PKG_PATH: ${{ matrix.path }}
+        run: |
+          # Se empaqueta una copia para no ensuciar el checkout con lo que despliega apm install.
+          work="$RUNNER_TEMP/pkg"
+          cp -R "$PKG_PATH" "$work"
+          git -C "$work" init -q
+          cd "$work"
+          apm install
+          apm pack --archive -o "$RUNNER_TEMP/dist"
+      - name: Subir el bundle a la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PKG_PATH: ${{ matrix.path }}
+        run: |
+          pkg="$(basename "$PKG_PATH")"
+          version="$(jq -r --arg p "$PKG_PATH" '.[$p]' .release-please-manifest.json)"
+          gh release upload "${pkg}-v${version}" "$RUNNER_TEMP"/dist/*.zip --clobber
