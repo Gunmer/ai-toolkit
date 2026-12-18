@@ -1,5 +1,5 @@
 {
   "packages/lite": "0.0.0",
   "packages/personal": "0.0.0",
-  "packages/work": "0.0.0"
+  "packages/work": "0.1.0"
 }
