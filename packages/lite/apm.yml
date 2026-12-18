@@ -1,0 +1,10 @@
+name: lite
+version: 0.1.0 # x-release-please-version
+description: Artefactos comunes que reutilizan los paquetes personal y work.
+author: Gunmer
+license: MIT
+targets: [opencode, claude, copilot, codex]
+# Bloque vacío a propósito: `apm pack` solo genera el bundle de la release
+# cuando el manifiesto declara `dependencies:`.
+dependencies:
+  apm: []
