@@ -1,0 +1,11 @@
+name: work
+version: 0.1.0 # x-release-please-version
+description: Artefactos de trabajo para GitHub Copilot y Codex.
+author: Gunmer
+license: MIT
+targets: [copilot, codex]
+dependencies:
+  apm:
+    # Las releases de lite se publican con tags lite-vX.Y.Z; APM casa el rango
+    # con ellos. En los smoke tests se sustituye por la copia local (replace:).
+    - Gunmer/ai-toolkit/packages/lite#^0.1.0
